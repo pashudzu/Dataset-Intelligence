@@ -42,6 +42,12 @@ def get_column_statistics():
     })
 
     print(f"Statistics of dataset:\n{statistics.to_string()}")
+
+def detect_data_issues():
+    get_duplications()
+    get_constant_columns()
+    get_potential_categorical_columns()
+
 def get_duplications():
     duplications = dataset.duplicated().sum()
 
@@ -50,7 +56,7 @@ def get_duplications():
 def get_constant_columns():
     unique_counts = dataset.nunique()
     
-    print(f"Constant columns: {unique_counts[unique_counts <= 1].index.tolist()}")
+    print(f"Constant columns: {unique_counts[unique_counts == 1].index.tolist()}")
 
 def get_potential_categorical_columns():
     categorical_treshold = analyzer_conf["categorical_treshold"]
@@ -73,7 +79,7 @@ def get_correlation():
     print(f"Correlation pairs:\n{correlation_pairs.to_string()}")
 
 def main():
-    get_dataset_info()
+    detect_data_issues()
 
 if __name__ == "__main__":
     main()
