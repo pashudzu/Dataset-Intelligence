@@ -35,7 +35,7 @@ def analyze_dataset():
     potential_categorical_columns = unique_counts[unique_counts <= categorical_treshold]
     duplications = dataset.duplicated().sum()
 
-    print(f"Info about dataset:\n{info.to_string()}")
+    print(f"Info about dataset:\nColumns: {len(dataset.columns)}\nRows: {len(dataset)}\n{info.to_string()}")
     print(f"Correlations:\n{correlation_pairs.to_string()}")
     print(f"Can be categorical column:\n{potential_categorical_columns}")
     print(f"In the dataset there's {duplications} duplications")
