@@ -5,21 +5,6 @@ dataset:
   encoding: "utf-8"
   saving_file_name: "dataset.csv"
   columns:
-    - job_title
-    - normalized_job_title
-    - job_category
-    - ai_job_type
-    - seniority_level
-    - company_name
-    - normalized_company_name
-    - department
-    - team
-    - location_raw
-    - location_clean
-    - city
-    - state_region
-    - country_code
-    - country_name
   rows:
 analyzer:
   categorical_treshold: 100

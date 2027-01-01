@@ -1,4 +1,5 @@
 import pandas as pd
+import numpy as np
 import yaml
 import os
 from loader import load_dataset
@@ -24,14 +25,18 @@ def analyze_dataset():
     info["dtype"] = info["dtype"].astype(str)
     info = info.sort_values("dtype")
     correlation = dataset.corr(numeric_only=True)
-    correlation = correlation[correlation.abs() > correlation_treshold]
-    correlation = correlation.dropna()
+    mask = np.triu(np.ones(correlation.shape), k=1).astype(bool)
+    correlation_filtered = correlation.where(
+        mask & (correlation.abs() > correlation_treshold)
+    )
+    correlation_pairs = correlation_filtered.stack().reset_index().dropna()
+    correlation_pairs.columns = ["column_1", "column_2", "correlation"]
     unique_counts = dataset.nunique()
     potential_categorical_columns = unique_counts[unique_counts <= categorical_treshold]
     duplications = dataset.duplicated().sum()
 
     print(f"Info about dataset:\n{info.to_string()}")
-    print(f"Correlations:\n{correlation}")
+    print(f"Correlations:\n{correlation_pairs.to_string()}")
     print(f"Can be categorical column:\n{potential_categorical_columns}")
     print(f"In the dataset there's {duplications} duplications")
     print(f"Constant columns: {unique_counts[unique_counts <= 1].index.tolist()}")
