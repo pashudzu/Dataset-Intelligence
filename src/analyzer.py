@@ -17,7 +17,8 @@ def get_dataset_info():
         "dtype": dataset.dtypes,
         "missing_values": dataset.isna().sum(),
         "missing_percentage": round((dataset.isna().mean() * 100)),
-        "count": dataset.count()
+        "count": dataset.count(),
+        "Unique values": dataset.nunique()
     })
     info["dtype"] = info["dtype"].astype(str)
     info = info.sort_values("dtype")
@@ -72,7 +73,7 @@ def get_correlation():
     print(f"Correlation pairs:\n{correlation_pairs.to_string()}")
 
 def main():
-    get_column_statistics()
+    get_dataset_info()
 
 if __name__ == "__main__":
     main()
