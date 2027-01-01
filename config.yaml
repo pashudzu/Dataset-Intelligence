@@ -1,0 +1,8 @@
+dataset:
+  kaggle_download_url: "irfanahmad1/global-ai-job-market-real-jobs-and-skills"
+  csv_path: "ai_jobs.csv"
+  separator: ","
+  encoding: "utf-8"
+analyzer:
+  categorical_treshold: 100
+  correlation_treshold: 0.6

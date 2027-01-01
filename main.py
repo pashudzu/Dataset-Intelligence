@@ -4,19 +4,17 @@ import kagglehub
 import yaml
 import os
 
-with open("dataset_info.yaml", "r") as file:
+with open("config.yaml", "r") as file:
     data_conf = yaml.safe_load(file)
 
 def download_dataset():
-    url = data_conf["dataset_download_url"]
+    url = data_conf["dataset"]["kaggle_download_url"]
     path = kagglehub.dataset_download(url)
     print(path)
 
     return path
 
 def analyze_dataset(dataset: pd.DataFrame, correlation_treshold: float, categorical_treshold: int):
-
-
     info = pd.DataFrame({
         "dtype": dataset.dtypes,
         "types": dataset.isna().sum(),
@@ -41,11 +39,11 @@ def analyze_dataset(dataset: pd.DataFrame, correlation_treshold: float, categori
 def main():
     dataset_path = download_dataset()
 
-    dataset = pd.read_csv(os.path.join(dataset_path, "ai_jobs.csv"))
+    dataset = pd.read_csv(os.path.join(dataset_path, "ai_jobs.csv"), sep=None, engine="python")
     print(dataset.head())
 
-    correlation_treshold = data_conf["correlation_treshold"]
-    categorical_treshold = data_conf["categorical_treshold"]
+    correlation_treshold = data_conf["analyzer"]["correlation_treshold"]
+    categorical_treshold = data_conf["analyzer"]["categorical_treshold"]
 
     analyze_dataset(dataset, correlation_treshold=correlation_treshold, categorical_treshold=categorical_treshold)
 
