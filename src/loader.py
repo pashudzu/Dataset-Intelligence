@@ -21,8 +21,10 @@ def main():
     dataset_path = download_dataset()
     columns = data_conf["columns"]
     rows = data_conf["rows"]
+    separator = data_conf["separator"]
+    encoding = data_conf["encoding"]
 
-    dataset = pd.read_csv(os.path.join(dataset_path, "ai_jobs.csv"), sep=None, engine="python")
+    dataset = pd.read_csv(os.path.join(dataset_path, "ai_jobs.csv"), sep=separator, encoding=encoding)
     if columns:
         dataset = dataset[columns]
     if rows:
