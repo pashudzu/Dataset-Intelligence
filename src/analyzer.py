@@ -1,6 +1,7 @@
 import pandas as pd
 import yaml
 import os
+from loader import load_dataset
 
 base_dir = os.path.abspath(os.path.dirname(__file__))
 project_dir = os.path.dirname(base_dir)
@@ -33,13 +34,7 @@ def analyze_dataset(dataset: pd.DataFrame, correlation_treshold: float, categori
 def main():
     correlation_treshold = analyzer_conf["correlation_treshold"]
     categorical_treshold = analyzer_conf["categorical_treshold"]
-    dataset_path = os.path.join(project_dir, "data", "raw", config["dataset"]["saving_file_name"])
-
-    if not os.path.isfile(dataset_path):
-        print("Dataset haven't been downloaded and saved yet. Launch loader.py first.")
-        raise
-
-    dataset = pd.read_csv(dataset_path)
+    dataset = load_dataset()
     
     analyze_dataset(dataset, correlation_treshold=correlation_treshold, categorical_treshold=categorical_treshold)
 
