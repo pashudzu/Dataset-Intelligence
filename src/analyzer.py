@@ -12,7 +12,8 @@ analyzer_conf = config["analyzer"]
 def analyze_dataset(dataset: pd.DataFrame, correlation_treshold: float, categorical_treshold: int):
     info = pd.DataFrame({
         "dtype": dataset.dtypes,
-        "types": dataset.isna().sum(),
+        "missing_values": dataset.isna().sum(),
+        "missing_percentage": round((dataset.isna().mean() * 100)),
         "count": dataset.count(),
         "mean_for_numeric": dataset.mean(numeric_only=True)
     })
