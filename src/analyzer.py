@@ -28,9 +28,9 @@ def analyze_dataset(dataset: pd.DataFrame, correlation_treshold: float, categori
 
     print(f"Info about dataset:\n{info.to_string()}")
     print(f"Correlations:\n{correlation}")
-    print(f"Can be potential categorical columns:\n{potential_categorical_columns}")
+    print(f"Can be categorical column:\n{potential_categorical_columns}")
     print(f"In the dataset there's {duplications} duplications")
-    print(f"There's {unique_counts <= 1} constant columns")
+    print(f"Constant columns: {unique_counts[unique_counts <= 1].index.tolist()}")
 
 def main():
     correlation_treshold = analyzer_conf["correlation_treshold"]
