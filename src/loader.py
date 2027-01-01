@@ -34,6 +34,7 @@ def main():
     saving_file_name = data_conf["saving_file_name"]
     saving_file_path = os.path.join(project_dir, "data", "raw", saving_file_name)
 
+    os.makedirs(os.path.dirname(saving_file_path), exist_ok=True)
     dataset.to_csv(saving_file_path)
 
 if __name__ == "__main__":
