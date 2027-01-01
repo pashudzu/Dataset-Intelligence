@@ -28,7 +28,7 @@ def main():
     if columns:
         dataset = dataset[columns]
     if rows:
-        dataset = dataset.loc[rows]
+        dataset = dataset.iloc[rows]
     print(dataset.head())
 
     saving_file_name = data_conf["saving_file_name"]
