@@ -17,7 +17,7 @@ def download_dataset():
 
     return path
 
-def main():
+def load_dataset():
     dataset_path = download_dataset()
     columns = data_conf["columns"]
     rows = data_conf["rows"]
@@ -29,13 +29,18 @@ def main():
         dataset = dataset[columns]
     if rows:
         dataset = dataset.iloc[rows]
-    print(dataset.head())
 
     saving_file_name = data_conf["saving_file_name"]
     saving_file_path = os.path.join(project_dir, "data", "raw", saving_file_name)
 
     os.makedirs(os.path.dirname(saving_file_path), exist_ok=True)
     dataset.to_csv(saving_file_path)
+
+    return dataset
+
+def main():
+    dataset = load_dataset()
+    print(dataset.head())
 
 if __name__ == "__main__":
     main()
