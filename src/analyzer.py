@@ -19,8 +19,7 @@ def analyze_dataset():
         "dtype": dataset.dtypes,
         "missing_values": dataset.isna().sum(),
         "missing_percentage": round((dataset.isna().mean() * 100)),
-        "count": dataset.count(),
-        "mean_for_numeric": dataset.mean(numeric_only=True)
+        "count": dataset.count()
     })
     info["dtype"] = info["dtype"].astype(str)
     info = info.sort_values("dtype")
@@ -35,7 +34,11 @@ def analyze_dataset():
     potential_categorical_columns = unique_counts[unique_counts <= categorical_treshold]
     duplications = dataset.duplicated().sum()
 
-    print(f"Info about dataset:\nColumns: {len(dataset.columns)}\nRows: {len(dataset)}\n{info.to_string()}")
+    print(f"""Info about dataset:\n
+        Columns: {len(dataset.columns)}\n
+        Rows: {len(dataset)}\n
+        Memory: {round(dataset.memory_usage(deep=True).sum() / 1024**2)} MB\n
+        {info.to_string()}""")
     print(f"Correlations:\n{correlation_pairs.to_string()}")
     print(f"Can be categorical column:\n{potential_categorical_columns}")
     print(f"In the dataset there's {duplications} duplications")
