@@ -20,7 +20,7 @@ dataset:
     - state_region
     - country_code
     - country_name
-  indexes:
+  rows:
 analyzer:
   categorical_treshold: 100
   correlation_treshold: 0.6
