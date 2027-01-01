@@ -29,7 +29,18 @@ def get_dataset_info():
         {info.to_string()}""")
 
 def get_column_statistics():
+    statistics = pd.DataFrame({
+        "Mean": dataset.mean(numeric_only=True),
+        "Median": dataset.median(numeric_only=True),
+        "Standard deviation": dataset.std(numeric_only=True),
+        "Minimum": dataset.min(numeric_only=True),
+        "Maximum": dataset.max(numeric_only=True),
+        "Q25%": dataset.select_dtypes(exclude=bool).quantile(0.25, numeric_only=True),
+        "Q50%": dataset.select_dtypes(exclude=bool).quantile(0.5, numeric_only=True),
+        "Q75%": dataset.select_dtypes(exclude=bool).quantile(0.75, numeric_only=True)
+    })
 
+    print(f"Statistics of dataset:\n{statistics.to_string()}")
 def get_duplications():
     duplications = dataset.duplicated().sum()
 
@@ -61,7 +72,7 @@ def get_correlation():
     print(f"Correlation pairs:\n{correlation_pairs.to_string()}")
 
 def main():
-    get_dataset_info()
+    get_column_statistics()
 
 if __name__ == "__main__":
     main()
