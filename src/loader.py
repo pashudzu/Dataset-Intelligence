@@ -19,8 +19,11 @@ def download_dataset():
 
 def main():
     dataset_path = download_dataset()
+    columns = data_conf["columns"]
 
     dataset = pd.read_csv(os.path.join(dataset_path, "ai_jobs.csv"), sep=None, engine="python")
+    if columns:
+        dataset = dataset[columns]
     print(dataset.head())
 
     saving_file_name = data_conf["saving_file_name"]
