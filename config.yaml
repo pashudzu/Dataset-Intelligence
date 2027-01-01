@@ -3,6 +3,7 @@ dataset:
   csv_path: "ai_jobs.csv"
   separator: ","
   encoding: "utf-8"
+  saving_file_name: "dataset.csv"
 analyzer:
   categorical_treshold: 100
   correlation_treshold: 0.6

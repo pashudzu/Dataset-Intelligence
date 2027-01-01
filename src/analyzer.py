@@ -1,18 +1,12 @@
-import numpy as np
 import pandas as pd
-import kagglehub
 import yaml
 import os
 
-with open("config.yaml", "r") as file:
-    data_conf = yaml.safe_load(file)
-
-def download_dataset():
-    url = data_conf["dataset"]["kaggle_download_url"]
-    path = kagglehub.dataset_download(url)
-    print(path)
-
-    return path
+base_dir = os.path.abspath(os.path.dirname(__file__))
+project_dir = os.path.dirname(base_dir)
+with open(os.path.join(project_dir, "config.yaml")) as file:
+    config = yaml.safe_load(file)
+analyzer_conf = config["analyzer"]
 
 def analyze_dataset(dataset: pd.DataFrame, correlation_treshold: float, categorical_treshold: int):
     info = pd.DataFrame({
@@ -37,14 +31,16 @@ def analyze_dataset(dataset: pd.DataFrame, correlation_treshold: float, categori
     print(f"There's {unique_counts <= 1} constant columns")
 
 def main():
-    dataset_path = download_dataset()
+    correlation_treshold = analyzer_conf["correlation_treshold"]
+    categorical_treshold = analyzer_conf["categorical_treshold"]
+    dataset_path = os.path.join(project_dir, "data", "raw", config["dataset"]["saving_file_name"])
 
-    dataset = pd.read_csv(os.path.join(dataset_path, "ai_jobs.csv"), sep=None, engine="python")
-    print(dataset.head())
+    if not os.path.isfile(dataset_path):
+        print("Dataset haven't been downloaded and saved yet. Launch loader.py first.")
+        raise
 
-    correlation_treshold = data_conf["analyzer"]["correlation_treshold"]
-    categorical_treshold = data_conf["analyzer"]["categorical_treshold"]
-
+    dataset = pd.read_csv(dataset_path)
+    
     analyze_dataset(dataset, correlation_treshold=correlation_treshold, categorical_treshold=categorical_treshold)
 
 if __name__ == "__main__":
