@@ -23,12 +23,12 @@ def analyze_dataset(dataset: pd.DataFrame, correlation_treshold: float, categori
     correlation = correlation[correlation.abs() > correlation_treshold]
     correlation = correlation.dropna()
     unique_counts = dataset.nunique()
-    categorical = unique_counts[unique_counts <= categorical_treshold]
+    potential_categorical_columns = unique_counts[unique_counts <= categorical_treshold]
     duplications = dataset.duplicated().sum()
 
     print(f"Info about dataset:\n{info.to_string()}")
     print(f"Correlations:\n{correlation}")
-    print(f"Can be categorical:\n{categorical}")
+    print(f"Can be potential categorical columns:\n{potential_categorical_columns}")
     print(f"In the dataset there's {duplications} duplications")
     print(f"There's {unique_counts <= 1} constant columns")
 
