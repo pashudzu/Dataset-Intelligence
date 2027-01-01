@@ -9,7 +9,11 @@ with open(os.path.join(project_dir, "config.yaml")) as file:
     config = yaml.safe_load(file)
 analyzer_conf = config["analyzer"]
 
-def analyze_dataset(dataset: pd.DataFrame, correlation_treshold: float, categorical_treshold: int):
+def analyze_dataset():
+    correlation_treshold = analyzer_conf["correlation_treshold"]
+    categorical_treshold = analyzer_conf["categorical_treshold"]
+    dataset = load_dataset()
+
     info = pd.DataFrame({
         "dtype": dataset.dtypes,
         "missing_values": dataset.isna().sum(),
@@ -33,11 +37,7 @@ def analyze_dataset(dataset: pd.DataFrame, correlation_treshold: float, categori
     print(f"Constant columns: {unique_counts[unique_counts <= 1].index.tolist()}")
 
 def main():
-    correlation_treshold = analyzer_conf["correlation_treshold"]
-    categorical_treshold = analyzer_conf["categorical_treshold"]
-    dataset = load_dataset()
-    
-    analyze_dataset(dataset, correlation_treshold=correlation_treshold, categorical_treshold=categorical_treshold)
+    analyze_dataset()
 
 if __name__ == "__main__":
     main()
